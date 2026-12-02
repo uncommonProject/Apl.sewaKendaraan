@@ -1,0 +1,65 @@
+{
+  "kendaraan": [
+    {
+      "jenis": "Mobil",
+      "plat": "G 1234 AB",
+      "merk": "Toyota Avanza",
+      "tarif": 300000,
+      "tersedia": true,
+      "tambahan": 7
+    },
+    {
+      "jenis": "Mobil",
+      "plat": "G 5678 CD",
+      "merk": "Honda Brio",
+      "tarif": 250000,
+      "tersedia": true,
+      "tambahan": 5
+    },
+    {
+      "jenis": "Motor",
+      "plat": "G 1111 EF",
+      "merk": "Honda Beat",
+      "tarif": 80000,
+      "tersedia": true,
+      "tambahan": 110
+    },
+    {
+      "jenis": "Motor",
+      "plat": "G 2222 GH",
+      "merk": "Yamaha NMAX",
+      "tarif": 120000,
+      "tersedia": true,
+      "tambahan": 155
+    }
+  ],
+  "pelanggan": [
+    {
+      "id_pelanggan": "11524",
+      "nama": "wahyuu tegal",
+      "nik": "3304152623282221",
+      "no_hp": "085225659876",
+      "alamat": "comal tegal gang 1",
+      "sim": "A"
+    }
+  ],
+  "transaksi": [
+    {
+      "plat": "G 5678 CD",
+      "id_pelanggan": "11524",
+      "hari": 1,
+      "status": "selesai",
+      "tanggal_mulai": "2026-11-25 09:44",
+      "tanggal_kembali": "2026-11-25 00:00",
+      "keterlambatan": 0,
+      "denda": 0.0,
+      "pembayaran": {
+        "metode": "Tunai",
+        "jumlah": 262500.0,
+        "tagihan": 262500.0,
+        "status": "Lunas"
+      },
+      "pembayaran_denda": null
+    }
+  ]
+}
