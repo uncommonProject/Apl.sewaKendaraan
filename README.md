@@ -165,9 +165,14 @@ sementara (`tempfile`), sehingga tidak menyentuh `database/data.json` asli.
 
 ## Anggota Kelompok
 
-| Anggota | Nama | NIM |
-|---|---|---|
-| A | | |
-| B | | |
-| C | | |
-| D | | |
+| Anggota | Nama | NIM | Class yang dipegang |
+|---|---|---|---|
+| A | Imam Taufiq N | 60225055 | Laporan |
+| B | Gulam Nuzul Kautsar | 60225127 | Penyewaan |
+| C | Reyhan Mochamad Ikhbal | 60225098 | Pelanggan |
+| D | Firgiawan Zhaliam | 60225081 | Kendaraan (Mobil, Motor) |
+
+## Dokumentasi
+
+- [`docs/UML_Class_Diagram.md`](docs/UML_Class_Diagram.md) - kebutuhan sistem dan UML class diagram.
+- [`docs/logbook.md`](docs/logbook.md) - logbook mingguan dan penugasan mandiri tiap anggota.
