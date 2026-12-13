@@ -2,6 +2,7 @@
 
 **Mata kuliah:** Pemrograman Berorientasi Objek (INF2516)
 **Tema:** Sistem Rental Kendaraan (sewa mobil dan motor)
+**Periode logbook:** Pertemuan 10 sampai 16 (sesuai penugasan)
 **Anggota:** 4 orang, satu anggota memegang satu class utama
 
 | Anggota | Nama | NIM | Class yang dipegang |
@@ -17,15 +18,6 @@ Dokumen desain pendukung: [`UML_Class_Diagram.md`](UML_Class_Diagram.md).
 
 | Pertemuan | Topik | Fokus kelompok | Output utama |
 |---|---|---|---|
-| 1 | Kontrak kuliah dan pengantar PBO | Membentuk kelompok, memilih tema, menyepakati pembagian class | Kesepakatan tema dan pembagian tugas |
-| 2 | Analisis kebutuhan | Menyusun kebutuhan fungsional dan non-fungsional, menentukan aktor | Daftar kebutuhan F-01 s.d. F-08 |
-| 3 | Perancangan class | Menentukan atribut, method, dan relasi antar class | Draft class diagram |
-| 4 | Inheritance dan polymorphism | Membuat hierarki `Kendaraan` -> `Mobil`, `Motor` | `models/kendaraan.py` |
-| 5 | Encapsulation | Menerapkan atribut private, `@property`, dan setter tervalidasi | Seluruh model memakai property |
-| 6 | Exception handling | Merancang hierarki `RentalError` dan validasi input | `models/pengecualian.py` |
-| 7 | Class pengguna dan keamanan | Akun, role, hash password PBKDF2 + salt | `models/pengguna.py` |
-| 8 | Class pembayaran | Tagihan, snapshot biaya sewa, status transaksi | `models/pembayaran.py`, `models/penyewaan.py` |
-| 9 | Controller dan otorisasi | Registry pelanggan/pengguna, CRUD, RBAC | `controllers/rental_controller.py` |
 | 10 | Antarmuka konsol | Menu konsol dan uji alur sewa end-to-end | `main.py` |
 | 11 | Milestone desain | Finalisasi UML class diagram dan pembagian class | `docs/UML_Class_Diagram.md` |
 | 12 | Streamlit dasar | Entry point, tema, sidebar per role, dashboard | `app.py`, `views/tema.py`, `views/dashboard_view.py` |
@@ -35,87 +27,6 @@ Dokumen desain pendukung: [`UML_Class_Diagram.md`](UML_Class_Diagram.md).
 | 16 | Pengujian dan dokumentasi | Unit test, pengujian RBAC, README, panduan pengguna, demo | `tests/`, `README.md`, `CARA_PAKAI.md` |
 
 ## Logbook per Anggota
-
-### Pertemuan 1 - Kontrak kuliah dan pengantar PBO
-
-| Anggota | Aktivitas | Output | Kendala dan solusi | Paraf |
-|---|---|---|---|---|
-| Imam Taufiq N | Ikut membentuk kelompok dan mengusulkan tema rental kendaraan | Kesepakatan tema | Tema sempat terlalu luas; solusi: dibatasi ke mobil dan motor saja | (ttd) |
-| Gulam Nuzul Kautsar | Menyusun daftar fitur yang wajib ada pada proses sewa | Daftar fitur awal | Bingung menentukan batas fitur; solusi: mengacu ke contoh kasus di modul | (ttd) |
-| Reyhan Mochamad Ikhbal | Mencatat aturan tugas (1 anggota 1 class) dan menyusun jadwal kerja | Notulen dan jadwal | Jadwal bentrok; solusi: kerja mandiri lalu review bersama tiap minggu | (ttd) |
-| Firgiawan Zhaliam | Memilih class yang dipegang dan menyiapkan repository GitHub kelompok | Repositori kelompok | Repo masih kosong; solusi: struktur folder disiapkan sejak awal | (ttd) |
-
-### Pertemuan 2 - Analisis kebutuhan
-
-| Anggota | Aktivitas | Output | Kendala dan solusi | Paraf |
-|---|---|---|---|---|
-| Imam Taufiq N | Menyusun kebutuhan laporan: jumlah transaksi, total pendapatan, rekap per jenis | Kebutuhan F-05 dan F-07 | Definisi pendapatan belum jelas; solusi: pendapatan = biaya sewa + denda | (ttd) |
-| Gulam Nuzul Kautsar | Menyusun kebutuhan proses sewa: cek pelanggan, cek kendaraan, durasi > 0 | Kebutuhan F-03 | Status kendaraan belum ada; solusi: ditambah atribut `_tersedia` | (ttd) |
-| Reyhan Mochamad Ikhbal | Menyusun kebutuhan pelanggan: ID unik, nama wajib, riwayat sewa | Kebutuhan F-02 dan F-08 | ID bentrok antar anggota; solusi: ID pelanggan wajib unik dicek saat daftar | (ttd) |
-| Firgiawan Zhaliam | Menyusun kebutuhan kendaraan dan aturan biaya per jenis | Kebutuhan F-01, F-04, F-06 | Aturan biaya mobil dan motor berbeda; solusi: method `hitung_biaya()` di-override | (ttd) |
-
-### Pertemuan 3 - Perancangan class
-
-| Anggota | Aktivitas | Output | Kendala dan solusi | Paraf |
-|---|---|---|---|---|
-| Imam Taufiq N | Menentukan atribut dan method class `Laporan` | Draft class `Laporan` | Data laporan diambil dari mana; solusi: aggregation list `Penyewaan` | (ttd) |
-| Gulam Nuzul Kautsar | Menentukan relasi `Penyewaan` ke `Kendaraan` dan `Pelanggan` | Draft class `Penyewaan` | Relasi banyak-ke-satu membingungkan; solusi: digambar ulang di kertas | (ttd) |
-| Reyhan Mochamad Ikhbal | Menentukan struktur penyimpanan pelanggan (dictionary ID -> objek) | Draft class `Pelanggan` | Duplikasi data pelanggan; solusi: dictionary dengan ID sebagai key | (ttd) |
-| Firgiawan Zhaliam | Menentukan atribut bersama dan atribut khusus `Mobil`/`Motor` | Draft class `Kendaraan` | Atribut berbeda tiap turunan; solusi: atribut khusus ditaruh di subclass | (ttd) |
-
-### Pertemuan 4 - Inheritance dan polymorphism
-
-| Anggota | Aktivitas | Output | Kendala dan solusi | Paraf |
-|---|---|---|---|---|
-| Imam Taufiq N | Menyesuaikan `Laporan` agar menerima objek turunan `Kendaraan` | Revisi class `Laporan` | Laporan sempat memeriksa tipe kendaraan; solusi: cukup memakai `jenis()` | (ttd) |
-| Gulam Nuzul Kautsar | Memastikan `Penyewaan` bisa memakai `Mobil` dan `Motor` tanpa `if` tipe | Revisi class `Penyewaan` | Muncul percabangan tipe; solusi: polymorphism lewat `hitung_biaya()` | (ttd) |
-| Reyhan Mochamad Ikhbal | Menyusun data uji pelanggan untuk mencoba kedua jenis kendaraan | Data uji awal | Data uji tercampur data asli; solusi: data dummy dipisahkan | (ttd) |
-| Firgiawan Zhaliam | Membuat `Kendaraan` sebagai `ABC` dan menurunkan `Mobil`, `Motor` | `models/kendaraan.py` | `hitung_biaya()` di induk tidak boleh dipakai langsung; solusi: `@abstractmethod` | (ttd) |
-
-### Pertemuan 5 - Encapsulation
-
-| Anggota | Aktivitas | Output | Kendala dan solusi | Paraf |
-|---|---|---|---|---|
-| Imam Taufiq N | Membuat `_data` private dengan property dan validasi saat menambah laporan | Property `Laporan` | List bisa diubah dari luar; solusi: hanya dibuka lewat method | (ttd) |
-| Gulam Nuzul Kautsar | Menambahkan property `hari`, `selesai`, dan validasi durasi | Property `Penyewaan` | Nilai negatif lolos; solusi: setter menolak durasi <= 0 | (ttd) |
-| Reyhan Mochamad Ikhbal | Menambahkan property `nama`, `id_pelanggan`, dan setter tervalidasi | Property `Pelanggan` | Nama kosong masih bisa masuk; solusi: setter menolak string kosong | (ttd) |
-| Firgiawan Zhaliam | Membuat status kendaraan hanya bisa diubah lewat `sewakan()`/`kembalikan()` | Property `Kendaraan` | Status bisa diubah langsung; solusi: setter status tidak dibuka publik | (ttd) |
-
-### Pertemuan 6 - Exception handling
-
-| Anggota | Aktivitas | Output | Kendala dan solusi | Paraf |
-|---|---|---|---|---|
-| Imam Taufiq N | Menambah `DataLaporanKosongError` saat laporan belum punya data | Exception laporan | Program berhenti saat data kosong; solusi: exception ditangkap di view | (ttd) |
-| Gulam Nuzul Kautsar | Menambah `KendaraanTidakTersediaError` pada proses sewa | Exception penyewaan | Sewa ganda pada kendaraan yang sama; solusi: cek status sebelum proses | (ttd) |
-| Reyhan Mochamad Ikhbal | Menambah `PelangganTidakTerdaftarError` dan validasi ID | Exception pelanggan | Pesan error tidak informatif; solusi: pesan menyebut ID yang salah | (ttd) |
-| Firgiawan Zhaliam | Menambah `TarifTidakValidError` dan `RentalError` sebagai induk semua exception | `models/pengecualian.py` | Exception tersebar di banyak file; solusi: satu file khusus exception | (ttd) |
-
-### Pertemuan 7 - Class pengguna dan keamanan
-
-| Anggota | Aktivitas | Output | Kendala dan solusi | Paraf |
-|---|---|---|---|---|
-| Imam Taufiq N | Menyesuaikan laporan agar bisa difilter milik pelanggan tertentu | Filter laporan per pelanggan | Data pelanggan lain ikut tampil; solusi: filter berdasarkan ID pemilik | (ttd) |
-| Gulam Nuzul Kautsar | Menghubungkan `Penyewaan` dengan pemilik akun pelanggan | Relasi penyewaan-akun | Satu pelanggan bisa punya banyak transaksi; solusi: simpan ID pemilik | (ttd) |
-| Reyhan Mochamad Ikhbal | Merancang akun pelanggan: username, role, status aktif | Draft `Pengguna` | Pelanggan butuh login sendiri; solusi: akun dipisah dari data identitas | (ttd) |
-| Firgiawan Zhaliam | Menyiapkan hash password PBKDF2-HMAC-SHA256 + salt | `models/pengguna.py` | Password sempat plaintext; solusi: hash + salt dan verifikasi aman | (ttd) |
-
-### Pertemuan 8 - Class pembayaran
-
-| Anggota | Aktivitas | Output | Kendala dan solusi | Paraf |
-|---|---|---|---|---|
-| Imam Taufiq N | Memasukkan denda ke perhitungan pendapatan laporan | Rekap pendapatan + denda | Denda tidak terhitung; solusi: pendapatan = sewa + denda | (ttd) |
-| Gulam Nuzul Kautsar | Menyimpan snapshot biaya sewa agar riwayat tidak berubah saat tarif diubah | `_biaya_sewa` di `Penyewaan` | Tarif berubah mengubah riwayat; solusi: snapshot saat transaksi dibuat | (ttd) |
-| Reyhan Mochamad Ikhbal | Menyusun data pembayaran pelanggan pada riwayat | Data uji pembayaran | Metode bayar belum seragam; solusi: daftar metode disepakati | (ttd) |
-| Firgiawan Zhaliam | Membuat class `Pembayaran` dengan tagihan, metode, dan status | `models/pembayaran.py` | Jumlah bayar kurang dari tagihan; solusi: validasi di setter | (ttd) |
-
-### Pertemuan 9 - Controller dan otorisasi
-
-| Anggota | Aktivitas | Output | Kendala dan solusi | Paraf |
-|---|---|---|---|---|
-| Imam Taufiq N | Menyediakan data laporan dari controller ke view | Method rekap laporan | View menghitung sendiri; solusi: perhitungan dipindah ke controller/model | (ttd) |
-| Gulam Nuzul Kautsar | Membuat alur pengajuan, persetujuan, penolakan, dan pengembalian | Method alur sewa di controller | Status transaksi tidak konsisten; solusi: status dibatasi 4 nilai | (ttd) |
-| Reyhan Mochamad Ikhbal | Membuat CRUD pelanggan dan registrasi akun mandiri | Method pelanggan di controller | Pelanggan bisa mengubah data orang lain; solusi: cek ID pemilik (RBAC) | (ttd) |
-| Firgiawan Zhaliam | Membuat CRUD kendaraan dan validasi hapus kendaraan | Method kendaraan di controller | Kendaraan beriwayat ikut terhapus; solusi: tolak hapus bila ada riwayat | (ttd) |
 
 ### Pertemuan 10 - Antarmuka konsol
 
@@ -225,7 +136,7 @@ pada pertemuan berikutnya. Berikut penugasan mandiri beserta statusnya.
 ## Catatan
 
 - Kolom **Paraf** diisi tanda tangan ketua kelompok saat pemeriksaan mingguan.
-- Logbook ini menggabungkan catatan Pertemuan 1 sampai 16; isi Pertemuan 11 sama
-  dengan dokumen milestone desain sebelumnya.
+- Logbook dimulai dari Pertemuan 10 sesuai penugasan, sampai Pertemuan 16.
+  Isi Pertemuan 11 sama dengan dokumen milestone desain sebelumnya.
 - Data uji pada unit test memakai NIK/HP dummy dan folder sementara, sehingga
   tidak mengubah `database/data.json` asli.
