@@ -7,6 +7,21 @@ proses pengajuan dan persetujuan sewa, kembalikan kendaraan dengan perhitungan
 keterlambatan dan denda, lalu lihat riwayat dan laporan pendapatan. Dibuat dengan
 Python, pola MVC, dan tampilan web Streamlit. Versi konsol (`main.py`) tetap tersedia.
 
+## Coba Aplikasi (Demo Online)
+
+[![Buka di Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://apl-sewakendaraan.streamlit.app)
+
+**Link demo:** https://apl-sewakendaraan.streamlit.app
+
+- **Admin:** username `admin`, password `admin123` (ubah lewat menu **Pengaturan Akun**).
+- **Pelanggan:** daftar sendiri di tab **Daftar Akun Pelanggan**, lalu login.
+- Jika aplikasi sedang tidur, klik **Yes, get this app back up** dan tunggu beberapa detik.
+- Data demo disimpan sementara di server, jadi akan kembali ke data awal setiap aplikasi di-reboot.
+
+Men-deploy ulang dari repo ini: buka [share.streamlit.io](https://share.streamlit.io),
+pilih **New app** -> repository `uncommonProject/Apl.sewaKendaraan`, branch `main`,
+main file `app.py`, lalu **Deploy**.
+
 ## Fitur Utama
 
 ### Admin
