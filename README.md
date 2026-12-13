@@ -9,9 +9,9 @@ Python, pola MVC, dan tampilan web Streamlit. Versi konsol (`main.py`) tetap ter
 
 ## Coba Aplikasi (Demo Online)
 
-[![Buka di Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://apl-sewakendaraan.streamlit.app)
+[![Buka di Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://aplsewakendaraan-tbqzvm94zrf9l2ct2ycdtk.streamlit.app)
 
-**Link demo:** https://apl-sewakendaraan.streamlit.app
+**Link demo:** https://aplsewakendaraan-tbqzvm94zrf9l2ct2ycdtk.streamlit.app
 
 - **Admin:** username `admin`, password `admin123` (ubah lewat menu **Pengaturan Akun**).
 - **Pelanggan:** daftar sendiri di tab **Daftar Akun Pelanggan**, lalu login.
