@@ -189,5 +189,7 @@ sementara (`tempfile`), sehingga tidak menyentuh `database/data.json` asli.
 
 ## Dokumentasi
 
-- [`docs/UML_Class_Diagram.md`](docs/UML_Class_Diagram.md) - kebutuhan sistem dan UML class diagram.
+- [`docs/UML_Class_Diagram.md`](docs/UML_Class_Diagram.md) - kebutuhan sistem, UML class diagram final, dan aturan bisnis.
+- [`docs/Use_Case_Diagram.md`](docs/Use_Case_Diagram.md) - aktor, use case, dan matriks hak akses.
+- [`docs/Sequence_Diagram.md`](docs/Sequence_Diagram.md) - sequence diagram login, sewa, dan pengembalian.
 - [`docs/logbook.md`](docs/logbook.md) - logbook mingguan dan penugasan mandiri tiap anggota.
