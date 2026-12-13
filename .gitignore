@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+.idea/
+.vscode/
+
+# Data rental berisi identitas pelanggan, jangan ikut di-commit
+database/data.json
+database/data.json.bak
+database/backups/
+database/riwayat_perubahan.log
